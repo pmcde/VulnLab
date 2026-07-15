@@ -8,21 +8,39 @@ $db = new PDO('mysql:host=localhost; dbname=sql_injection', 'sql_injection', '')
 if (isset($_POST['search'])) {
     $search = $_POST['search'];
 
+    $allowedValues = [
+        'iphone11',
+        'airpodspro',
+        'applewatch7',
+        'iphone6s',
+        'iphone13',
+        'apple20w',
+        'ipad9',
+        'iphonese'
+    ];
 
-    try {
-        $query = $db->prepare("SELECT * FROM stocks WHERE name = '" . $search . "'");
-    } catch (PDOException $e) {
-    }
-    $query->execute();
-    $list = $query->fetch(PDO::FETCH_ASSOC);
-
-
-    if (!empty($list['name'])) {
-        $result = "true";
-    } else {
+    if (!in_array($search, $allowedValues, true)) {
         $result = "false";
+    } else {
+        try {
+            $query = $db->prepare("SELECT * FROM stocks WHERE name = :name");
+            $query->bindParam(':name', $search, PDO::PARAM_STR);
+        } catch (PDOException $e) {
+        }
+        $query->execute();
+        $list = $query->fetch(PDO::FETCH_ASSOC);
+
+
+        if (!empty($list['name'])) {
+            $result = "true";
+        } else {
+            $result = "false";
+        }
     }
 }
+
+
+
 
 
 ?>
