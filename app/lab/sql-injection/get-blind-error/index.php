@@ -31,7 +31,10 @@ if (isset($_POST['prev'])) {
 if (isset($_GET['img'])) {
     $img = $_GET['img'];
 
-    $user = $db->query("SELECT * FROM images WHERE id = $img");
+    $stmt = $db->prepare("SELECT * FROM images WHERE id = :id");
+    $stmt->bindParam(':id', $img, PDO::PARAM_INT);
+    $stmt->execute();
+    $user = $stmt;
 }
 
 ?>
