@@ -25,10 +25,9 @@
         if( $_GET['new_password'] == $_GET['confirm_password'] ){
 
             $insert = $db -> prepare("UPDATE csrf_changing_password SET password=:password WHERE authority=:authority");
-            $status_insert = $insert -> execute(array(
-                'authority' => $_SESSION['authority'],
-                'password' => $_GET['new_password']
-            ));
+            $insert -> bindParam(':authority', $_SESSION['authority'], PDO::PARAM_STR);
+            $insert -> bindParam(':password', $_GET['new_password'], PDO::PARAM_STR);
+            $status_insert = $insert -> execute();
 
             if($status_insert){
                 header("Location: index.php?status=success"); 
