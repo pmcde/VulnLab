@@ -12,7 +12,7 @@ if( isset($_COOKIE['Z3JhbnQtZnVsbC1wcml2aWxpZ2VzCg']) ){
     
     
     try{
-    $user = unserialize( urldecode( base64_decode ( $_COOKIE['Z3JhbnQtZnVsbC1wcml2aWxpZ2VzCg'] ) ));
+    $user = unserialize( urldecode( base64_decode ( $_COOKIE['Z3JhbnQtZnVsbC1wcml2aWxpZ2VzCg'] ) ), ['allowed_classes' => ['User', 'Permission']]);
     }catch(Exception $e){
         header("Location: login.php?msg=3");
     }
