@@ -11,7 +11,7 @@ $randomNames;
 if( isset($_COOKIE['Session']) ){
     
     try{
-    $user = unserialize(base64_decode ( $_COOKIE['Session'] ) );
+    $user = unserialize(base64_decode ( $_COOKIE['Session'] ), ['allowed_classes' => ['User']]);
     $randomNames = $user -> generatedStrings;
     if(empty($randomNames))
     array_push($randomNames,"test");
